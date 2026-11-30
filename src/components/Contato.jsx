@@ -1,25 +1,33 @@
+import { useRef } from "react";
 import { perfil } from "../data/conteudo.js";
+import { useAbertura } from "../rolagem.js";
 
 export default function Contato() {
+  const [usuario, dominio] = perfil.email.split("@");
+  const area = useRef(null);
+  useAbertura(area);
+
   return (
-    <section className="secao" id="contato" aria-labelledby="titulo-contato">
-      <div className="container contato">
-        <h2 id="titulo-contato">Vamos conversar</h2>
-        <p className="secao__intro">
-          Aberto a oportunidades como AI Engineer. Moro em {perfil.localizacao}.
-        </p>
-        <div className="hero__acoes">
-          <a className="botao botao--primario" href={`mailto:${perfil.email}`}>
-            {perfil.email}
+    <section ref={area} className="contato" id="contato" aria-labelledby="titulo-contato">
+      <div className="container contato__grade">
+        <div data-revela="sobe">
+          <h2 id="titulo-contato">Vamos conversar</h2>
+          <p>
+            {perfil.fechamento} Moro em {perfil.localizacao}.
+          </p>
+        </div>
+        <div data-revela="sobe" style={{ "--atraso": "110ms" }}>
+          <a className="contato__email" href={`mailto:${perfil.email}`}>
+            {usuario}
+            <wbr />@{dominio}
           </a>
-          <a className="botao" href={perfil.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          {perfil.githubs.map((g) => (
-            <a key={g.conta} className="botao" href={g.url} target="_blank" rel="noreferrer">
-              GitHub · {g.conta}
-            </a>
-          ))}
+          <ul className="contato__links">
+            <li>
+              <a href={perfil.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

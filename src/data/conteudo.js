@@ -2,11 +2,13 @@
 
 export const perfil = {
   nome: "João Vitor Lucas Schmidt",
-  titulo: "AI Engineer em formação",
+  titulo: "Dados, IA e desenvolvimento fullstack",
+  chamada: "Soluções com dados e código, com projetos que você pode conferir.",
   resumo:
     "Estudante de Ciência de Dados e IA e técnico em Desenvolvimento de Sistemas. Construo APIs em Python, pipelines de dados e aplicações completas, e já coloquei LLMs para trabalhar em projetos reais.",
+  fechamento: "Aberto a estágios e a projetos de dados e web.",
   localizacao: "Palhoça, Santa Catarina, Brasil",
-  email: "joaovitorlucasschmidt@gmail.com",
+  email: "contato.joaoschmidt@gmail.com",
   linkedin:
     "https://www.linkedin.com/in/jo%C3%A3o-vitor-lucas-schmidt-495319306/",
   githubPrincipal: {
@@ -17,10 +19,6 @@ export const perfil = {
     conta: "Joojizitos65",
     url: "https://github.com/Joojizitos65",
   },
-  githubs: [
-    { conta: "Joao-Vitor2", url: "https://github.com/Joao-Vitor2" },
-    { conta: "Joojizitos65", url: "https://github.com/Joojizitos65" },
-  ],
 };
 
 export const conquistas = [
@@ -36,16 +34,20 @@ export const conquistas = [
   },
 ];
 
-// `repo` com `privado: true` não gera link, porque o repositório não é público.
+// Cada projeto tem uma cor (classe `cor` em styles.css) e um intervalo de bytes no topo:
+// o visor mostra, em UTF-8, o texto de `bytes` ("nome | fatos").
+// Sem `repo`, o projeto não ganha link para o código.
 export const projetos = [
   {
     id: "sem-patrao",
+    cor: "sp",
     nome: "Sem Patrão",
-    tag: "SaaS · Em desenvolvimento",
-    conta: "Joao-Vitor2",
-    privado: true,
-    site: "https://sempatrao.site",
-    video: "/videos/sem-patrao-demo.mp4",
+    legenda: "CRM no ar, em evolução",
+    bytes: "Sem Patrão | FastAPI PostgreSQL",
+    tag: "SaaS · No ar, em evolução",
+    site: { url: "https://sempatrao.site", texto: "Abrir sempatrao.site" },
+    video: "videos/sem-patrao-demo.mp4",
+    capa: "videos/sem-patrao-capa.jpg",
     resumo:
       "CRM para autônomos e pequenos negócios de serviços. Reúne cadastro de clientes, agenda, ordens de serviço, tarefas e financeiro em uma plataforma multi-tenant.",
     destaques: [
@@ -54,18 +56,15 @@ export const projetos = [
       "Login por cookie HttpOnly com proteção CSRF, auditoria de eventos e migrations com Alembic.",
     ],
     stack: ["FastAPI", "PostgreSQL", "Alembic", "Next.js", "TypeScript", "Docker"],
-    prova: {
-      valor: "HttpOnly",
-      rotulo: "sessão em cookie, com CSRF",
-      origem: "Lido no repositório crmAutonomos. O código continua privado.",
-    },
+    nota: "Código privado. Mostro o sistema e o código numa conversa.",
   },
   {
     id: "pizzaria-avalos",
+    cor: "pz",
     nome: "Pizzaria Ávalos",
+    legenda: "pedidos e caixa",
+    bytes: "Pizzaria Ávalos | 90+ testes",
     tag: "Sistema web completo",
-    conta: "Joao-Vitor2",
-    privado: true,
     resumo:
       "Sistema de pedidos (balcão e delivery) e controle de caixa, feito a partir dos requisitos e da tabela de preços da pizzaria.",
     destaques: [
@@ -74,18 +73,17 @@ export const projetos = [
       "Acesso por PIN com hash, limite de tentativas, backup com pg_dump e mais de 90 testes automatizados.",
     ],
     stack: ["FastAPI", "SQLAlchemy", "PostgreSQL", "React", "Vite", "MUI", "Render + Neon"],
-    prova: {
-      valor: "90+",
-      rotulo: "testes automatizados",
-      origem: "Há 94 funções test_ no repositório. O site publica “mais de 90”. O código continua privado.",
-    },
+    numero: { valor: "90+", rotulo: "testes automatizados" },
+    nota: "Código privado. Mostro o sistema e o código numa conversa.",
   },
   {
     id: "datathon",
+    cor: "dt",
     nome: "Datathon 2026",
+    legenda: "1º lugar, em equipe",
+    bytes: "Datathon 2026 | 1º lugar 413 MB",
     tag: "1º lugar · Equipe",
-    conta: "Joojizitos65",
-    repo: "https://github.com/Joojizitos65/datathon",
+    repo: { url: "https://github.com/Joojizitos65/datathon", conta: "Joojizitos65" },
     resumo:
       "Raio-X do mercado de trabalho industrial de SC: quais regiões e setores enfrentam falta de mão de obra ou expansão acelerada, e como renda e escolaridade explicam isso.",
     destaques: [
@@ -95,18 +93,17 @@ export const projetos = [
       "Painel interativo de 8 abas e roteiro de pitch de 3 minutos.",
     ],
     stack: ["Python", "pandas", "Streamlit", "Plotly", "LLM", "HTML/CSS/JS"],
-    prova: {
-      valor: "413 MB",
-      rotulo: "do CAGED, em 295 municípios",
-      origem: "Repositório público, em equipe. O link abaixo abre o código.",
-    },
+    numero: { valor: "413 MB", rotulo: "do CAGED, em 295 municípios" },
+    nota: "Feito em equipe, com código público.",
   },
   {
     id: "datamol",
+    cor: "dm",
     nome: "DATAMOL",
+    legenda: "feito em grupo",
+    bytes: "DATAMOL | Flask PostgreSQL",
     tag: "Projeto Aplicado II · Uni Senai",
-    conta: "Joojizitos65",
-    repo: "https://github.com/Joojizitos65/projetoaplicado_cdia",
+    repo: { url: "https://github.com/Joojizitos65/projetoaplicado_cdia", conta: "Joojizitos65" },
     resumo:
       "Ferramenta que identifica compostos de espectrometria de massas cruzando vários bancos de dados globais em um único fluxo.",
     destaques: [
@@ -115,11 +112,7 @@ export const projetos = [
       "Classificador em árvore de decisão, API REST em Flask com PostgreSQL e dashboard web.",
     ],
     stack: ["Python", "Flask", "PostgreSQL", "RegEx", "Multithreading", "JavaScript"],
-    prova: {
-      valor: "Público",
-      rotulo: "código no GitHub da faculdade",
-      origem: "O repositório tem um commit e o README aponta outro autor. A ficha não diz que o trabalho foi só meu.",
-    },
+    nota: "Feito em grupo, com código público.",
   },
 ];
 

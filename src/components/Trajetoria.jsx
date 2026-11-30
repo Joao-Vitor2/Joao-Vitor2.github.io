@@ -2,21 +2,23 @@ import { experiencias, formacao, idiomas } from "../data/conteudo.js";
 
 export default function Trajetoria() {
   return (
-    <section className="secao secao--alt" id="trajetoria" aria-labelledby="titulo-trajetoria">
+    <section className="secao" id="trajetoria" aria-labelledby="titulo-trajetoria">
       <div className="container">
-        <h2 id="titulo-trajetoria">Trajetória</h2>
+        <div className="abertura" data-revela="sobe">
+          <h2 id="titulo-trajetoria">Trajetória</h2>
+        </div>
 
         <div className="trajetoria">
           <div>
             <h3 className="subtitulo">Experiência</h3>
-            <ol className="linha-tempo">
+            <ol className="registros">
               {experiencias.map((e) => (
-                <li key={e.empresa} className="linha-tempo__item">
-                  <p className="linha-tempo__periodo">{e.periodo}</p>
+                <li key={e.empresa} data-revela="sobe">
+                  <p className="registros__periodo mono">{e.periodo}</p>
                   <h4>
                     {e.cargo} · {e.empresa}
                   </h4>
-                  <ul className="lista">
+                  <ul>
                     {e.itens.map((i) => (
                       <li key={i}>{i}</li>
                     ))}
@@ -28,10 +30,10 @@ export default function Trajetoria() {
 
           <div>
             <h3 className="subtitulo">Formação</h3>
-            <ol className="linha-tempo">
+            <ol className="registros">
               {formacao.map((f) => (
-                <li key={f.curso} className="linha-tempo__item">
-                  <p className="linha-tempo__periodo">{f.periodo}</p>
+                <li key={f.curso} data-revela="sobe">
+                  <p className="registros__periodo mono">{f.periodo}</p>
                   <h4>{f.curso}</h4>
                   <p>{f.instituicao}</p>
                 </li>
@@ -39,7 +41,7 @@ export default function Trajetoria() {
             </ol>
 
             <h3 className="subtitulo">Idiomas</h3>
-            <ul className="tags" aria-label="Idiomas">
+            <ul className="pilha mono" aria-label="Idiomas">
               {idiomas.map((i) => (
                 <li key={i}>{i}</li>
               ))}
