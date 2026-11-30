@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0b1220"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#5eead4">JV</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#171512"/>
+  <rect x="5" y="5" width="10" height="10" fill="#ffb68f"/>
+  <rect x="17" y="5" width="10" height="10" fill="#9ddccb"/>
+  <rect x="5" y="17" width="10" height="10" fill="#f5adca"/>
+  <rect x="17" y="17" width="10" height="10" fill="#f2d57e"/>
 </svg>

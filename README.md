@@ -1,6 +1,6 @@
 # Portfólio · João Vitor Lucas Schmidt
 
-Site estático em React + Vite + Recharts, publicado no GitHub Pages.
+Site estático em React + Vite, publicado no GitHub Pages.
 
 ## Rodar localmente
 

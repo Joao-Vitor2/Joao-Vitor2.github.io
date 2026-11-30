@@ -1,88 +1,108 @@
+import { Fragment, useRef } from "react";
 import { projetos } from "../data/conteudo.js";
+import { useBaralho } from "../rolagem.js";
+import { bytesDe, hex } from "../bytes.js";
 import IconeSeta from "./IconeSeta.jsx";
 
-function CartaoProjeto({ p }) {
-  return (
-    <article className="caso">
-      <aside className="prova">
-        <p className="prova__valor">{p.prova.valor}</p>
-        <p className="prova__rotulo">{p.prova.rotulo}</p>
-      </aside>
+const base = import.meta.env.BASE_URL;
 
-      <div className="caso__corpo">
-        <header className="projeto__topo">
+function Projeto({ p }) {
+  return (
+    <article className={`projeto projeto--${p.id} ${p.cor}`} aria-labelledby={`nome-${p.id}`}>
+      {/* A faixa de cor se desenha da esquerda para a direita quando o capítulo chega. */}
+      <span className="projeto__faixa" data-revela="faixa" aria-hidden="true" />
+
+      <div className="container projeto__grade">
+        <header className="projeto__topo" data-revela="sobe">
+          <p className="projeto__bytes mono" data-decodifica="" aria-hidden="true">
+            {bytesDe(p.nome).map((b, i) => (
+              <span key={i}>{hex(b)}</span>
+            ))}
+          </p>
+          <h3 id={`nome-${p.id}`} tabIndex={-1}>
+            {p.nome}
+          </h3>
           <p className="projeto__tag">{p.tag}</p>
-          <h3>{p.nome}</h3>
         </header>
 
-        <p>{p.resumo}</p>
-
-        <ul className="lista">
-          {p.destaques.map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ul>
-
-        <ul className="tags" aria-label="Tecnologias usadas">
-          {p.stack.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
+        {p.numero && (
+          <p className="projeto__numero" data-revela="sobe" style={{ "--atraso": "140ms" }}>
+            <strong>{p.numero.valor}</strong>
+            <span>{p.numero.rotulo}</span>
+          </p>
+        )}
 
         {p.video && (
-          <div className="projeto__video">
+          <div className="projeto__video" data-revela="cresce" style={{ "--atraso": "140ms" }}>
             <video
               controls
-              preload="metadata"
+              preload="none"
+              poster={base + p.capa}
+              width="848"
+              height="478"
               aria-label={`Demonstração do ${p.nome}`}
             >
-              <source src={p.video} type="video/mp4" />
+              <source src={base + p.video} type="video/mp4" />
               Seu navegador não suporta o elemento de vídeo.
             </video>
           </div>
         )}
 
-        <footer className="projeto__rodape">
-          <p className="prova__origem">{p.prova.origem}</p>
-          <div className="projeto__links">
+        <div className="projeto__corpo" data-revela="sobe" style={{ "--atraso": "90ms" }}>
+          <p className="projeto__resumo">{p.resumo}</p>
+
+          <ul className="projeto__destaques">
+            {p.destaques.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+
+          <ul className="pilha mono" aria-label="Tecnologias usadas">
+            {p.stack.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+
+          <div className="projeto__rodape">
             {p.site && (
-              <a className="link-seta" href={p.site} target="_blank" rel="noreferrer">
-                Ver sistema em produção <IconeSeta />
+              <a className="botao botao--cheio" href={p.site.url} target="_blank" rel="noreferrer">
+                {p.site.texto}
               </a>
             )}
-            {p.privado && !p.repo ? (
-              <p className="aviso-privado">
-                Repositório privado na conta {p.conta}. Mostro o código e o sistema funcionando numa
-                conversa.
-              </p>
-            ) : (
-              !p.privado && (
-                <a className="link-seta" href={p.repo} target="_blank" rel="noreferrer">
-                  Ver código em {p.conta} <IconeSeta />
-                </a>
-              )
+            {p.repo && (
+              <a className="botao" href={p.repo.url} target="_blank" rel="noreferrer">
+                Ver código em {p.repo.conta} <IconeSeta />
+              </a>
             )}
+            <p className="projeto__nota">{p.nota}</p>
           </div>
-        </footer>
+        </div>
       </div>
     </article>
   );
 }
 
 export default function Projetos() {
+  const baralho = useRef(null);
+  useBaralho(baralho);
+
   return (
-    <section className="secao" id="projetos" aria-labelledby="titulo-projetos">
-      <div className="container">
+    <section id="projetos" aria-labelledby="titulo-projetos">
+      <div className="container abertura" data-revela="sobe">
         <h2 id="titulo-projetos">Projetos em destaque</h2>
-        <p className="secao__intro">
-          Cada ficha abre com um fato que dá para conferir. Sem Patrão e Pizzaria Ávalos seguem em
-          repositório privado. Datathon e DATAMOL têm código público.
+        <p>
+          Sem Patrão e Pizzaria Ávalos seguem em repositório privado. Datathon e DATAMOL têm código
+          público.
         </p>
-        <div className="casos">
-          {projetos.map((p) => (
-            <CartaoProjeto key={p.id} p={p} />
-          ))}
-        </div>
+      </div>
+      <div ref={baralho} className="baralho">
+        {projetos.map((p) => (
+          <Fragment key={p.id}>
+            {/* A âncora fica no lugar natural do capítulo; o capítulo em si gruda na tela. */}
+            <span className="ancora" id={p.id} />
+            <Projeto p={p} />
+          </Fragment>
+        ))}
       </div>
     </section>
   );
