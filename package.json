@@ -6,7 +6,7 @@
   "scripts": {
     "stats": "python3 scripts/gerar_stats.py",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --config old-project/vite.config.js",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -4,7 +4,8 @@ import { useBaralho } from "../rolagem.js";
 import { bytesDe, hex } from "../bytes.js";
 import IconeSeta from "./IconeSeta.jsx";
 
-const base = import.meta.env.BASE_URL;
+// Os vídeos ficam na raiz do site (public/ do portfólio novo), não são duplicados aqui.
+const base = "/";
 
 function Projeto({ p }) {
   return (
